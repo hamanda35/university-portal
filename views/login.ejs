@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Login Screen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232f48; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #135bec; 
+        }
+    </style>
+    <style>
+        body {
+          min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex flex-col items-center justify-center p-4 antialiased selection:bg-primary selection:text-white">
+    
+    <!-- Flash Messages -->
+    <% if (success_msg && success_msg.length > 0) { %>
+        <div class="fixed top-4 right-4 z-50">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg shadow-lg" role="alert">
+                <span class="block sm:inline"><%= success_msg %></span>
+            </div>
+        </div>
+    <% } %>
+    
+    <% if (error_msg && error_msg.length > 0) { %>
+        <div class="fixed top-4 right-4 z-50">
+            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg shadow-lg" role="alert">
+                <span class="block sm:inline"><%= error_msg %></span>
+            </div>
+        </div>
+    <% } %>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-[400px] flex flex-col gap-6 relative z-10">
+        <!-- Header Section -->
+        <div class="flex flex-col items-center gap-2 text-center pb-4">
+            <!-- Node.js Aesthetic Logo -->
+            <div class="h-16 w-16 bg-primary/10 dark:bg-primary/20 rounded-2xl flex items-center justify-center mb-4 ring-1 ring-primary/20 backdrop-blur-sm">
+                <span class="material-symbols-outlined text-primary text-[40px]" data-icon="hexagon">hexagon</span>
+            </div>
+            <h1 class="text-gray-900 dark:text-white text-3xl font-bold tracking-tight leading-tight">System Access</h1>
+            <p class="text-gray-500 dark:text-[#92a4c9] text-base font-normal">Please enter your credentials to continue.</p>
+        </div>
+
+        <!-- Login Form -->
+        <form class="flex flex-col gap-5" action="/login" method="POST">
+            <!-- Username/Email Field -->
+            <div class="flex flex-col gap-2">
+                <label class="text-gray-700 dark:text-white text-sm font-medium ml-1">Username or Email</label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-gray-400 dark:text-[#92a4c9] group-focus-within:text-primary transition-colors text-[20px]">person</span>
+                    </div>
+                    <input name="email" class="w-full bg-white dark:bg-[#1e2736] text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700/50 rounded-lg pl-11 pr-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder-gray-400 dark:placeholder-[#5a6b8b] transition-all text-base shadow-sm" placeholder="admin@university.edu" type="email" required/>
+                </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="flex flex-col gap-2">
+                <div class="flex justify-between items-center ml-1">
+                    <label class="text-gray-700 dark:text-white text-sm font-medium">Password</label>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-gray-400 dark:text-[#92a4c9] group-focus-within:text-primary transition-colors text-[20px]">lock</span>
+                    </div>
+                    <input name="password" class="w-full bg-white dark:bg-[#1e2736] text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700/50 rounded-lg pl-11 pr-12 py-3.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary placeholder-gray-400 dark:placeholder-[#5a6b8b] transition-all text-base shadow-sm" placeholder="••••••••" type="password" required/>
+                    <button type="button" class="password-toggle absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-[#92a4c9] dark:hover:text-white p-1 rounded-md transition-colors flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[20px]">visibility</span>
+                    </button>
+                </div>
+                <div class="flex justify-end mt-1">
+                    <a class="text-xs font-medium text-primary hover:text-primary/80 transition-colors" href="#">Forgot Password?</a>
+                </div>
+            </div>
+
+            <!-- Primary Action -->
+            <button type="submit" class="w-full bg-primary hover:bg-blue-600 text-white font-semibold rounded-lg py-3.5 mt-2 transition-all shadow-lg shadow-primary/20 active:scale-[0.98] flex items-center justify-center gap-2">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="relative py-2">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-200 dark:border-gray-800"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <span class="bg-background-light dark:bg-background-dark px-4 text-xs text-gray-500 dark:text-[#5a6b8b] uppercase tracking-wider font-semibold">Or</span>
+            </div>
+        </div>
+
+        <!-- Social Login -->
+        <button type="button" class="w-full bg-white dark:bg-[#1e2736] hover:bg-gray-50 dark:hover:bg-[#253042] text-gray-700 dark:text-white border border-gray-200 dark:border-gray-700/50 font-medium rounded-lg py-3.5 flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-sm">
+            <img alt="Google G Logo" class="w-5 h-5" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzCbwK4GnGnk9E8CUApKVu87KzWa1hL73XQm-ZDVOZ8j2HLwwOXQPKx--jSXPjDOI3R04D2nuQeXpy9yL_1FAvk7UF-6ZrXzuDPmBH7m92DHfNAutuWk0t9nE-L4nM6hnFs2ZidJ3DPHPsU3ZVHofqV4W77JBdbvAlCiHO1X0L8B2xC5zxNj3jGuMyRoJjwCQzh4pmLW2Viq7GHLFopCGfB82LvWJV4vwY8q-3JF4tW7pJXnUF7pwHWZ0h4DJiKIGunrdC24WdB-Ww"/>
+            <span>Continue with Google</span>
+        </button>
+
+        <!-- Footer -->
+        <div class="mt-4 text-center">
+            <p class="text-sm text-gray-500 dark:text-[#92a4c9]">
+                Don't have an account? 
+                <a class="text-primary font-semibold hover:underline ml-1" href="/register">Register Here</a>
+            </p>
+        </div>
+
+        <!-- Aesthetic Background Elements -->
+        <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none opacity-20 dark:opacity-10">
+            <div class="absolute -top-[20%] -left-[10%] w-[50%] pt-[50%] bg-primary/30 rounded-full blur-[100px]"></div>
+            <div class="absolute top-[40%] -right-[10%] w-[40%] pt-[40%] bg-blue-400/20 rounded-full blur-[120px]"></div>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle functionality
+        document.querySelectorAll('.password-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const icon = this.querySelector('span');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.textContent = 'visibility_off';
+                } else {
+                    input.type = 'password';
+                    icon.textContent = 'visibility';
+                }
+            });
+        });
+
+        // Auto-hide flash messages
+        setTimeout(() => {
+            const flashMessages = document.querySelectorAll('[role="alert"]');
+            flashMessages.forEach(msg => {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
